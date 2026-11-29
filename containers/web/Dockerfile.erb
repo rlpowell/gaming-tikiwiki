@@ -3,7 +3,7 @@
 <%= "# YOU ARE IN THE WRONG PLACE use the ERB file" %>
 <%= "# YOU ARE IN THE WRONG PLACE" %>
 
-FROM tikiwiki/tikiwiki:21.x
+FROM docker.io/tikiwiki/tikiwiki:21.x
 
 RUN chown -R www-data:www-data /var/www/html/img/wiki/ /var/www/html/img/wiki_up/  /var/www/html/modules/cache/ /var/www/html/temp/
 
@@ -16,6 +16,9 @@ COPY misc/msmtprc /etc/msmtprc
 # support for haproxy upstream
 RUN ln -s /etc/apache2/mods-available/remoteip.load /etc/apache2/mods-enabled/remoteip.load 
 COPY misc/httpd_gaming.conf /etc/apache2/conf-enabled/
+
+# Uh yeah this is pretty required
+RUN ln -s /etc/apache2/mods-available/rewrite.load /etc/apache2/mods-enabled/rewrite.load
 
 # PHP settings
 COPY misc/php.ini /usr/local/etc/php/conf.d/gaming-tikiwiki.ini
